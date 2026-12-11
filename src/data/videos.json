@@ -1,15 +1,79 @@
 [
   {
+    "title": "Add an AI Image Editor to Your Next.js App with Uploadcare",
+    "link": "https://www.youtube.com/watch?v=5OoZryThdgQ",
+    "channel": "Uploadcare",
+    "date": "2026",
+    "versions": [
+      { "label": "16:9", "file": "ai-image-editor-nextjs.mp4", "width": 1920, "height": 1080, "duration": "4:59" }
+    ]
+  },
+  {
+    "title": "AI Image Editor: output quality",
+    "channel": "Uploadcare",
+    "date": "2026",
+    "versions": [
+      { "label": "9:16", "file": "ai-image-editor-output-quality.mp4", "width": 1080, "height": 1920, "duration": "1:18" }
+    ]
+  },
+  {
+    "title": "AI Image Editor: prompt safety",
+    "channel": "Uploadcare",
+    "date": "2026",
+    "versions": [
+      { "label": "9:16", "file": "ai-image-editor-prompt-safety.mp4", "width": 1080, "height": 1920, "duration": "1:17" }
+    ]
+  },
+  {
+    "title": "AI Image Editor: spending control",
+    "channel": "Uploadcare",
+    "date": "2026",
+    "versions": [
+      { "label": "9:16", "file": "ai-image-editor-spending-control.mp4", "width": 1080, "height": 1920, "duration": "2:15" }
+    ]
+  },
+  {
+    "title": "AI Image Editor for real estate",
+    "channel": "Uploadcare",
+    "date": "2026",
+    "versions": [
+      { "label": "9:16", "file": "ai-image-editor-real-estate.mp4", "width": 1080, "height": 1920, "duration": "1:30" }
+    ]
+  },
+  {
+    "title": "AI Image Editor for e-commerce",
+    "channel": "Uploadcare",
+    "date": "2026",
+    "versions": [
+      { "label": "9:16", "file": "ai-image-editor-ecommerce.mp4", "width": 1080, "height": 1920, "duration": "1:17" }
+    ]
+  },
+  {
+    "title": "Uploadcare: the infrastructure behind every file",
+    "link": "https://www.youtube.com/watch?v=rqFNr7FA6sQ",
+    "channel": "Uploadcare",
+    "date": "2026",
+    "versions": [
+      { "label": "16:9", "file": "homepage.mp4", "width": 1920, "height": 1080, "duration": "1:31" }
+    ]
+  },
+  {
     "title": "Adaptive bitrate streaming in Uploadcare: 4K, H.265",
     "link": "https://www.youtube.com/watch?v=gX5H2dovBRo",
     "channel": "Uploadcare",
-    "date": "2026"
+    "date": "2026",
+    "versions": [
+      { "label": "full", "file": "video-cdn-abr.mp4", "width": 1920, "height": 1080, "duration": "3:33" }
+    ]
   },
   {
     "title": "Uploadcare CLI: File Management, Automation, and CI/CD from the Terminal",
     "link": "https://www.youtube.com/watch?v=JAM2vzi9Igk",
     "channel": "Uploadcare",
-    "date": "2026"
+    "date": "2026",
+    "versions": [
+      { "label": "16:9", "file": "uploadcare-cli.mp4", "width": 1920, "height": 1080, "duration": "2:58" }
+    ]
   },
   {
     "title": "Mastering file upload in JS: File upload security",
@@ -20,12 +84,6 @@
   {
     "title": "Optimize website videos with Uploadcare CDN & adaptive bitrate streaming",
     "link": "https://www.youtube.com/watch?v=EE68Qgmb5fo",
-    "channel": "Uploadcare",
-    "date": "2025"
-  },
-  {
-    "title": "Mastering File Uploads with JavaScript: implementing accessibility features",
-    "link": "https://www.youtube.com/watch?v=chEpo27cTHw",
     "channel": "Uploadcare",
     "date": "2025"
   },

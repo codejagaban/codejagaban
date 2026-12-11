@@ -1,0 +1,270 @@
+---
+// A self-hosted video tile for the gallery: a poster with a play button until
+// it is clicked, then the real <video>. The files live in the R2 bucket; the
+// posters ship with the site. The title sits on the tile over a dark fade, so
+// tiles of the same size line up exactly in the grid, and it gets out of the
+// way once the video plays. `versions` holds one entry per video; only the
+// first is shown. The tile keeps the video's own shape; a vertical video
+// (a short) gets a more compact caption. With `fill` the tile instead takes
+// whatever height its container gives it (two videos stacked beside shorts),
+// and the poster is cropped to fit; the video still plays uncropped.
+const VIDEO_BASE = "https://pub-a81c2126cb2d4b53ac13e932c8005d9b.r2.dev";
+
+export interface VideoVersion {
+  label: string;
+  file: string;
+  width: number;
+  height: number;
+  duration: string;
+}
+
+interface Props {
+  title: string;
+  channel?: string;
+  link?: string;
+  versions: VideoVersion[];
+  fill?: boolean;
+}
+
+const { title, channel, link, versions, fill = false } = Astro.props;
+const main = versions[0];
+const src = (v: VideoVersion) => `${VIDEO_BASE}/${v.file}`;
+const poster = (v: VideoVersion) => `/video-posters/${v.file.replace(/\.mp4$/, ".jpg")}`;
+const tall = main.height > main.width;
+---
+
+<figure
+  class:list={["video-card", { "is-tall": tall, "is-fill": fill }]}
+  style={fill ? undefined : `aspect-ratio: ${main.width} / ${main.height}`}
+  data-video-card
+>
+  <div class="video-frame">
+    <button
+      type="button"
+      class="video-play"
+      data-play
+      data-src={src(main)}
+      aria-label={`Play ${title}`}
+    >
+      <img
+        src={poster(main)}
+        alt=""
+        width={main.width}
+        height={main.height}
+        loading="lazy"
+        decoding="async"
+      />
+      <span class="video-play-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"></path></svg>
+      </span>
+    </button>
+  </div>
+
+  <figcaption class="video-caption">
+    <span class="video-title">{title}</span>
+    <span class="video-meta">
+      <span>{main.duration}</span>
+      {channel && <span class="video-channel">· {channel}</span>}
+      {
+        link && (
+          <a class="video-link" href={link} target="_blank" rel="noopener noreferrer">
+            · youtube <span class="arrow">↗</span>
+          </a>
+        )
+      }
+    </span>
+  </figcaption>
+</figure>
+
+<style>
+  .video-card {
+    position: relative;
+    margin: 0;
+    min-width: 0;
+    overflow: hidden;
+    background: #0a0a0a;
+    border: 1px solid var(--color-border);
+  }
+
+  .is-fill {
+    flex: 1 1 0;
+    min-height: 0;
+  }
+
+  .video-frame,
+  .video-frame :global(video),
+  .video-play {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .video-frame :global(video),
+  .video-play img {
+    object-fit: contain;
+    background: #0a0a0a;
+  }
+
+  .video-play img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: opacity var(--transition-base), transform var(--transition-slow);
+  }
+
+  .is-fill .video-play img {
+    object-fit: cover;
+  }
+
+  .video-play {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .video-play:hover img {
+    transform: scale(1.02);
+  }
+
+  .video-play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 3rem;
+    height: 3rem;
+    margin: -1.5rem 0 0 -1.5rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    color: #fff;
+    background: rgba(10, 10, 10, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: transform var(--transition-base), background var(--transition-base);
+  }
+
+  .is-tall .video-play-icon {
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: -1.25rem 0 0 -1.25rem;
+  }
+
+  .video-play-icon svg {
+    margin-left: 2px;
+  }
+
+  .video-play:hover .video-play-icon,
+  .video-play:focus-visible .video-play-icon {
+    transform: scale(1.08);
+    background: rgba(10, 10, 10, 0.8);
+  }
+
+  .video-play:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: -4px;
+  }
+
+  /* The caption lies over the bottom of the tile. It lets clicks through to
+     the poster except on its own links and buttons. */
+  .video-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding: 2.75rem var(--space-xs) var(--space-xs);
+    color: #fff;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.65) 50%, transparent);
+    pointer-events: none;
+    transition: opacity var(--transition-base);
+  }
+
+  .video-caption a,
+  .video-caption button {
+    pointer-events: auto;
+  }
+
+  .is-playing .video-caption {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--transition-base), visibility 0s linear 0.4s;
+  }
+
+  .video-title {
+    font-size: var(--text-base);
+    line-height: 1.3;
+    color: #fff;
+    text-wrap: balance;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+
+  /* Shorts carry less: a tighter caption and no channel name. */
+  .is-tall .video-caption {
+    padding: 1.75rem 0.65rem 0.6rem;
+    gap: 0.2rem;
+  }
+
+  .is-tall .video-title {
+    font-size: var(--text-sm);
+    -webkit-line-clamp: 3;
+  }
+
+  .is-tall .video-channel {
+    display: none;
+  }
+
+  .video-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.1rem 0.35rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .video-link {
+    color: inherit;
+    text-decoration: none;
+    transition: color var(--transition-base);
+  }
+
+  .video-link:hover {
+    color: #fff;
+  }
+
+  .video-link:hover .arrow {
+    transform: translate(2px, -2px);
+  }
+
+  @media (max-width: 640px) {
+    .is-fill {
+      flex: none;
+      aspect-ratio: 16 / 9;
+    }
+
+    .is-fill .video-play img {
+      object-fit: contain;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .video-play img,
+    .video-play-icon {
+      transition: none;
+    }
+
+    .video-play:hover img {
+      transform: none;
+    }
+  }
+</style>

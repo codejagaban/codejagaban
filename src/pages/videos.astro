@@ -2,16 +2,80 @@
 import Layout from "../layouts/Layout.astro";
 import videos from "../data/videos.json";
 import AnimatedShow from "../components/AnimatedShow";
+import VideoCard, { type VideoVersion } from "../components/VideoCard.astro";
 
 interface Video {
   title: string;
-  link: string;
+  link?: string;
   channel?: string;
   date?: string;
+  versions?: VideoVersion[];
+}
+
+type Hosted = Video & { versions: VideoVersion[] };
+
+// A year's playable videos are laid out in rows that mix 16:9 videos and
+// shorts, at most two shorts to a row. Each tile's column is sized by its
+// aspect ratio, so every tile in a row comes out the same height and every
+// row spans the full width.
+//   1. Each pair of shorts gets a row with one 16:9 video, or with two 16:9
+//      videos stacked one over the other when there are spare ones (later
+//      rows first). The side switches from row to row.
+//   2. An odd short out gets a row with one 16:9 video.
+//   3. 16:9 videos left over go two to a row (three in the last if odd).
+//   4. Shorts left over once the 16:9 videos run out, up to five to a row.
+// A video never sits alone in a row: a single one joins the row above.
+type Stack = Hosted[];
+type Row = (Hosted | Stack)[];
+
+const isTall = (v: Hosted) => v.versions[0].height > v.versions[0].width;
+const ratio = (v: Hosted) => v.versions[0].width / v.versions[0].height;
+// Two videos stacked at the same width: the stack is as tall as both.
+const itemRatio = (item: Hosted | Stack) =>
+  Array.isArray(item) ? 1 / item.reduce((sum, v) => sum + 1 / ratio(v), 0) : ratio(item);
+
+function layout(list: Hosted[]): Row[] {
+  const wide = list.filter((v) => !isTall(v));
+  const tall = list.filter(isTall);
+  const rows: Row[] = [];
+
+  const pairRows = Math.min(Math.floor(tall.length / 2), wide.length);
+  const odd = tall.length - pairRows * 2 === 1 && wide.length > pairRows ? 1 : 0;
+  const stacks = Math.min(Math.max(wide.length - pairRows - odd, 0), pairRows);
+
+  let flip = false;
+  for (let i = 0; i < pairRows; i++) {
+    const shorts = tall.splice(0, 2);
+    const big: Hosted | Stack = i >= pairRows - stacks ? wide.splice(0, 2) : wide.shift()!;
+    rows.push(flip ? [...shorts, big] : [big, ...shorts]);
+    flip = !flip;
+  }
+  if (odd) {
+    const short = tall.shift()!;
+    const video = wide.shift()!;
+    rows.push(flip ? [short, video] : [video, short]);
+  }
+  while (wide.length) rows.push(wide.splice(0, wide.length === 3 ? 3 : 2));
+  while (tall.length) rows.push(tall.splice(0, 5));
+
+  if (rows.length > 1 && rows[rows.length - 1].length === 1) {
+    rows[rows.length - 2].push(rows.pop()![0]);
+  }
+  return rows;
+}
+
+const columns = (row: Row) => row.map((item) => `${itemRatio(item).toFixed(4)}fr`).join(" ");
+
+// On a phone the rows dissolve: 16:9 videos run full width and shorts sit
+// two across. With an odd number of shorts the last one has no partner, so
+// it is marked to take the full width instead of leaving a gap.
+function oddShort(list: Hosted[]): Hosted | undefined {
+  const tall = list.filter(isTall);
+  return tall.length % 2 ? tall[tall.length - 1] : undefined;
 }
 
 const videosByYear: Record<string, Video[]> = {};
-videos.forEach((v: Video) => {
+(videos as Video[]).forEach((v) => {
   const year = v.date ?? "Undated";
   if (!videosByYear[year]) videosByYear[year] = [];
   videosByYear[year].push(v);
@@ -22,6 +86,11 @@ const years = Object.keys(videosByYear).sort((a, b) => {
   if (b === "Undated") return -1;
   return Number(b) - Number(a);
 });
+
+// Videos with files play on the page; the rest are links out.
+const hosted = (year: string) =>
+  videosByYear[year].filter((v): v is Hosted => Boolean(v.versions?.length));
+const linked = (year: string) => videosByYear[year].filter((v) => !v.versions?.length);
 ---
 
 <Layout
@@ -38,37 +107,66 @@ const years = Object.keys(videosByYear).sort((a, b) => {
           Talks, tutorials, and developer videos I've recorded over the years.
         </p>
       </AnimatedShow>
+    </div>
 
+    <div class="gallery-column">
       {
         years.map((year, i) => (
           <AnimatedShow client:load delay={i * 0.05}>
-            <div id={`year-${year}`}>
+            <div id={`year-${year}`} class="year">
               <h2 class="label">
                 — {year}
                 <span class="label-meta">({videosByYear[year].length})</span>
               </h2>
-              <ul class="link-list">
-                {videosByYear[year].map((video) => (
-                  <li>
-                    <a
-                      href={video.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="row"
-                    >
-                      <span class="row-title">
-                        <span class="link-underline">{video.title}</span>
-                      </span>
-                      {video.channel && (
-                        <span class="row-meta">
-                          {video.channel}
-                          <span class="arrow">↗</span>
-                        </span>
+
+              {hosted(year).length > 0 && (
+                <div class="gallery">
+                  {layout(hosted(year)).map((row) => (
+                    <div class="gallery-row" style={`--cols: ${columns(row)}`}>
+                      {row.map((item) =>
+                        Array.isArray(item) ? (
+                          <div class="stack">
+                            {item.map((v) => (
+                              <VideoCard title={v.title} channel={v.channel} link={v.link} versions={v.versions} fill />
+                            ))}
+                          </div>
+                        ) : item === oddShort(hosted(year)) ? (
+                          <div class="odd-short">
+                            <VideoCard title={item.title} channel={item.channel} link={item.link} versions={item.versions} />
+                          </div>
+                        ) : (
+                          <VideoCard title={item.title} channel={item.channel} link={item.link} versions={item.versions} />
+                        ),
                       )}
-                    </a>
-                  </li>
-                ))}
-              </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {linked(year).length > 0 && (
+                <ul class:list={["link-list", { "after-gallery": hosted(year).length > 0 }]}>
+                  {linked(year).map((video) => (
+                    <li>
+                      <a
+                        href={video.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="row"
+                      >
+                        <span class="row-title">
+                          <span class="link-underline">{video.title}</span>
+                        </span>
+                        {video.channel && (
+                          <span class="row-meta">
+                            {video.channel}
+                            <span class="arrow">↗</span>
+                          </span>
+                        )}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
             </div>
           </AnimatedShow>
         ))
@@ -76,6 +174,108 @@ const years = Object.keys(videosByYear).sort((a, b) => {
     </div>
   </section>
 </Layout>
+
+<style>
+  /* The title stays in the narrow text column; the gallery breaks out wider
+     beneath it. */
+  .gallery-column {
+    max-width: 960px;
+    margin: var(--space-lg) auto 0;
+    padding: 0 var(--space-md);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+  }
+
+  .gallery {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .gallery-row {
+    display: grid;
+    grid-template-columns: var(--cols);
+    align-items: start;
+    gap: var(--space-sm);
+  }
+
+  .odd-short {
+    display: contents;
+  }
+
+  /* Two 16:9 videos one over the other, filling the height the shorts beside
+     them set. */
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    align-self: stretch;
+    min-width: 0;
+  }
+
+  .after-gallery {
+    margin-top: var(--space-md);
+  }
+
+  @media (max-width: 640px) {
+    .gallery-column {
+      padding: 0 var(--space-sm);
+    }
+
+    /* On a phone the gallery is one two-column grid: 16:9 videos span both
+       columns and shorts pair up, pulled forward to fill any gap. */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-auto-flow: row dense;
+    }
+
+    .gallery-row,
+    .stack {
+      display: contents;
+    }
+
+    .gallery :global(.video-card:not(.is-tall)),
+    .odd-short > :global(*) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>
+
+<script>
+  // One set of document-level listeners covers every card, including after a
+  // view-transition swap brings this page back.
+  document.addEventListener("click", (event) => {
+    const play = (event.target as HTMLElement).closest<HTMLElement>("[data-play]");
+    if (!play) return;
+    const card = play.closest<HTMLElement>("[data-video-card]");
+    if (!card) return;
+
+    const video = document.createElement("video");
+    video.src = play.dataset.src!;
+    video.poster = play.querySelector("img")!.src;
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "auto";
+    video.setAttribute("aria-label", play.getAttribute("aria-label")!.replace(/^Play /, ""));
+    play.replaceWith(video);
+    card.classList.add("is-playing");
+    video.play().catch(() => {});
+    video.focus();
+  });
+
+  // Only one video plays at a time.
+  document.addEventListener(
+    "play",
+    (event) => {
+      document.querySelectorAll("video").forEach((v) => {
+        if (v !== event.target) v.pause();
+      });
+    },
+    true,
+  );
+</script>
 
 <script type="application/ld+json" is:inline>
   {
