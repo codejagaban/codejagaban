@@ -1,6 +1,18 @@
 {
   "posts": [
     {
+      "title": "Build vs buy file upload: 3-year cost of vibe coding",
+      "link": "https://uploadcare.com/blog/build-vs-buy-file-upload-three-year-cost-vibe-coding/",
+      "date": "2026",
+      "company": "Uploadcare"
+    },
+    {
+      "title": "How to add an AI image editor to your Next.js app with Uploadcare",
+      "link": "https://uploadcare.com/blog/add-ai-image-editor-nextjs-uploadcare/",
+      "date": "2026",
+      "company": "Uploadcare"
+    },
+    {
       "title": "How to upload files in Framer using the Uploadcare component",
       "link": "https://uploadcare.com/blog/how-to-upload-files-in-framer-uploadcare/",
       "date": "2026",
