@@ -13,7 +13,7 @@ const byName = Object.fromEntries(
 );
 ---
 
-<div class="project-tip" role="tooltip" id="project-tip" data-side="top" hidden>
+<div class="project-tip" role="tooltip" id="project-tip" data-side="top">
   <p class="pt-title"></p>
   <p class="pt-desc"></p>
 </div>
@@ -31,8 +31,8 @@ const byName = Object.fromEntries(
     position: fixed;
     z-index: 40;
     width: max-content;
-    max-width: min(15rem, calc(100vw - 2rem));
-    padding: 0.6rem 0.8rem 0.65rem;
+    max-width: min(22rem, calc(100vw - 2rem));
+    padding: 0.7rem 0.95rem 0.75rem;
     border-radius: 10px;
     background: var(--tip-surface);
     color: var(--color-text);
@@ -41,7 +41,43 @@ const byName = Object.fromEntries(
     box-shadow:
       0 0 0 1px var(--tip-ring),
       0 10px 20px -12px var(--tip-shade);
-    animation: pt-rise var(--transition-fast);
+    /* Closed: faded out and drawn back toward the link it points at. */
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(6px) scale(0.94);
+    transform-origin: var(--pointer-x, 50%) calc(100% + 5px);
+    transition:
+      opacity 140ms ease-out,
+      transform 140ms ease-out,
+      visibility 0s linear 140ms;
+  }
+
+  .project-tip[data-side="bottom"] {
+    transform: translateY(-6px) scale(0.94);
+    transform-origin: var(--pointer-x, 50%) -5px;
+  }
+
+  /* Open: it grows out of its pointer and settles with a slight overshoot. */
+  .project-tip[data-open] {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 160ms ease-out,
+      transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1.25),
+      visibility 0s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-tip,
+    .project-tip[data-side="bottom"] {
+      transform: none;
+      transition: opacity 120ms linear, visibility 0s linear 120ms;
+    }
+
+    .project-tip[data-open] {
+      transition: opacity 120ms linear, visibility 0s;
+    }
   }
 
   @media (prefers-color-scheme: dark) {
@@ -50,10 +86,6 @@ const byName = Object.fromEntries(
       --tip-ring: rgb(255 255 255 / 0.1);
       --tip-shade: rgb(0 0 0 / 0.6);
     }
-  }
-
-  .project-tip[hidden] {
-    display: none;
   }
 
   /* The pointer: a small square turned on its corner, tucked under the edge
@@ -79,30 +111,6 @@ const byName = Object.fromEntries(
     top: -5px;
     border-top-left-radius: 2px;
     box-shadow: -1px -1px 0 0 var(--tip-ring);
-  }
-
-  /* Only the position eases in, so the tooltip is readable from its first
-     frame whether or not the animation runs. */
-  @keyframes pt-rise {
-    from {
-      transform: translateY(4px);
-    }
-  }
-
-  .project-tip[data-side="bottom"] {
-    animation-name: pt-drop;
-  }
-
-  @keyframes pt-drop {
-    from {
-      transform: translateY(-4px);
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .project-tip {
-      animation: none;
-    }
   }
 
   .pt-title {
@@ -167,7 +175,7 @@ const byName = Object.fromEntries(
     opener?.removeAttribute("aria-describedby");
     opener = null;
     const tip = tipEl();
-    if (tip) tip.hidden = true;
+    tip?.removeAttribute("data-open");
   };
 
   const open = (link: HTMLElement) => {
@@ -182,8 +190,8 @@ const byName = Object.fromEntries(
     tip.querySelector(".pt-desc")!.textContent = summary;
     opener = link;
     link.setAttribute("aria-describedby", "project-tip");
-    tip.hidden = false;
     place();
+    tip.setAttribute("data-open", "");
   };
 
   document.addEventListener("pointerover", (event) => {
