@@ -174,30 +174,6 @@ const labelFor = (section: string) => {
     object-fit: contain;
   }
 
-  /* Where a pointer can hover, the marks rest in grey and take their own
-     colour when the row is pointed at. Touch screens show them in colour. */
-  @media (hover: hover) {
-    .project-logo img {
-      filter: grayscale(1);
-      opacity: 0.7;
-      transition:
-        filter var(--transition-base),
-        opacity var(--transition-base);
-    }
-
-    .project-row:hover .project-logo img,
-    .project-row:focus-visible .project-logo img {
-      filter: grayscale(0);
-      opacity: 1;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .project-logo img {
-      transition: none;
-    }
-  }
-
   .project-name {
     font-family: var(--font-sans);
     font-size: var(--text-base);
