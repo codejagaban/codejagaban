@@ -1,7 +1,19 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import projects from "../data/projects.json";
+import projectsData from "../data/projects.json";
 import AnimatedShow from "../components/AnimatedShow";
+
+// Not every project has a logo, so the two fields are optional.
+type Project = {
+  name: string;
+  description: string;
+  link: string;
+  logo?: string;
+  summary?: string;
+  technologies: string[];
+};
+
+const projects: { section: string; projects: Project[] }[] = projectsData;
 
 const labelFor = (section: string) => {
   const map: Record<string, string> = {
