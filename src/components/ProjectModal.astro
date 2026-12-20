@@ -1,6 +1,6 @@
 ---
-// A small dialog that says what a project is. Any button carrying
-// data-project="<name>" opens it for that project.
+// A small card that says what a project is. Hovering, focusing or tapping any
+// button carrying data-project="<name>" opens it beside that button.
 import projectsData from "../data/projects.json";
 
 type Project = {
@@ -22,12 +22,11 @@ const byName = Object.fromEntries(
 );
 ---
 
-<dialog class="project-modal" aria-labelledby="project-modal-name">
+<div class="project-modal" role="dialog" aria-labelledby="project-modal-name" hidden>
   <div class="pm-body">
     <header class="pm-head">
       <img class="pm-logo" src="" alt="" width="28" height="28" />
       <h2 class="pm-name" id="project-modal-name"></h2>
-      <button type="button" class="pm-close">close</button>
     </header>
     <p class="pm-desc"></p>
     <p class="pm-tech"></p>
@@ -35,31 +34,30 @@ const byName = Object.fromEntries(
       ><span class="pm-host"></span> <span class="arrow">↗</span></a
     >
   </div>
-</dialog>
+</div>
 
 <script type="application/json" id="project-modal-data" set:html={JSON.stringify(byName)} />
 
 <style>
+  /* Placed beside the logo by the script, which sets top and left. */
   .project-modal {
-    width: min(24rem, calc(100vw - 2rem));
-    max-height: calc(100dvh - 2rem);
-    /* The site's reset zeroes margins, which would pin the dialog to a corner. */
-    margin: auto;
+    position: fixed;
+    z-index: 40;
+    width: min(22rem, calc(100vw - 2rem));
+    margin: 0;
     padding: 0;
     border: 1px solid var(--color-border-hover);
     background: var(--color-bg-elevated);
     color: var(--color-text);
-    overflow: auto;
-  }
-
-  .project-modal::backdrop {
-    background: rgb(0 0 0 / 0.5);
-    background: color-mix(in srgb, var(--color-bg) 80%, transparent);
   }
 
   /* Only the position eases in, so the dialog is readable from its first
      frame whether or not the animation runs. */
-  .project-modal[open] {
+  .project-modal[hidden] {
+    display: none;
+  }
+
+  .project-modal:not([hidden]) {
     animation: pm-rise var(--transition-base);
   }
 
@@ -70,7 +68,7 @@ const byName = Object.fromEntries(
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .project-modal[open] {
+    .project-modal:not([hidden]) {
       animation: none;
     }
   }
@@ -102,22 +100,6 @@ const byName = Object.fromEntries(
     font-weight: 500;
     letter-spacing: -0.01em;
     line-height: 1.2;
-  }
-
-  .pm-close {
-    margin-left: auto;
-    padding: 0.35rem 0;
-    border: 0;
-    background: none;
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--color-text-muted);
-    cursor: pointer;
-    transition: color var(--transition-base);
-  }
-
-  .pm-close:hover {
-    color: var(--color-text);
   }
 
   .pm-desc {
@@ -192,49 +174,145 @@ const byName = Object.fromEntries(
     technologies: string[];
   };
 
-  // Looked up on each click, because page transitions swap the dialog out.
-  const dialogEl = () =>
-    document.querySelector<HTMLDialogElement>("dialog.project-modal");
+  const GAP = 10;
+  const EDGE = 16;
+  const CLOSE_DELAY = 180;
+
+  let opener: HTMLElement | null = null;
+  let closeTimer = 0;
+
+  // Looked up each time, because page transitions swap the card out.
+  const cardEl = () =>
+    document.querySelector<HTMLElement>(".project-modal");
 
   const entryFor = (name: string): Entry | undefined => {
     const raw = document.getElementById("project-modal-data")?.textContent;
     return raw ? JSON.parse(raw)[name] : undefined;
   };
 
-  const open = (name: string) => {
-    const dialog = dialogEl();
-    const entry = entryFor(name);
-    if (!dialog || !entry) return;
+  const openerAt = (target: EventTarget | null) =>
+    target instanceof Element
+      ? target.closest<HTMLElement>("[data-project]")
+      : null;
+
+  const inCard = (target: EventTarget | null) =>
+    target instanceof Element && target.closest(".project-modal") !== null;
+
+  // Below the logo and lined up with it; above when there is no room below.
+  const place = () => {
+    const card = cardEl();
+    if (!card || !opener) return;
+    const box = opener.getBoundingClientRect();
+    const width = card.offsetWidth;
+    const height = card.offsetHeight;
+    const left = Math.min(
+      Math.max(EDGE, box.left),
+      window.innerWidth - width - EDGE,
+    );
+    const below = box.bottom + GAP;
+    const top =
+      below + height > window.innerHeight - EDGE && box.top - GAP - height > EDGE
+        ? box.top - GAP - height
+        : below;
+    card.style.left = `${Math.max(EDGE, left)}px`;
+    card.style.top = `${top}px`;
+  };
+
+  const close = () => {
+    window.clearTimeout(closeTimer);
+    opener?.setAttribute("aria-expanded", "false");
+    opener = null;
+    const card = cardEl();
+    if (card) card.hidden = true;
+  };
+
+  const open = (button: HTMLElement) => {
+    window.clearTimeout(closeTimer);
+    if (button === opener) return;
+    const card = cardEl();
+    const name = button.dataset.project;
+    const entry = name ? entryFor(name) : undefined;
+    if (!card || !name || !entry) return;
 
     const set = (selector: string, text: string) => {
-      const el = dialog.querySelector(selector);
+      const el = card.querySelector(selector);
       if (el) el.textContent = text;
     };
 
-    dialog.querySelector<HTMLImageElement>(".pm-logo")!.src = entry.logo;
+    close();
+    card.querySelector<HTMLImageElement>(".pm-logo")!.src = entry.logo;
     set(".pm-name", name);
     set(".pm-desc", entry.description);
     set(".pm-tech", entry.technologies.join(" · "));
     set(".pm-host", new URL(entry.link).hostname.replace(/^www\./, ""));
-    dialog.querySelector<HTMLAnchorElement>(".pm-link")!.href = entry.link;
+    card.querySelector<HTMLAnchorElement>(".pm-link")!.href = entry.link;
 
-    dialog.showModal();
+    opener = button;
+    button.setAttribute("aria-expanded", "true");
+    // Not a modal: the page stays usable and focus stays on the logo.
+    card.hidden = false;
+    place();
   };
 
-  document.addEventListener("click", (event) => {
-    const target = event.target;
-    if (!(target instanceof Element)) return;
+  // A short grace period lets the pointer cross from the logo to the card.
+  const closeSoon = () => {
+    window.clearTimeout(closeTimer);
+    closeTimer = window.setTimeout(close, CLOSE_DELAY);
+  };
 
-    const opener = target.closest<HTMLElement>("[data-project]");
-    if (opener?.dataset.project) {
-      open(opener.dataset.project);
+  document.addEventListener("pointerover", (event) => {
+    if (event.pointerType === "touch") return;
+    const button = openerAt(event.target);
+    if (button) open(button);
+    else if (opener && inCard(event.target)) window.clearTimeout(closeTimer);
+  });
+
+  document.addEventListener("pointerout", (event) => {
+    if (event.pointerType === "touch" || !opener) return;
+    const next = event.relatedTarget;
+    if (openerAt(next) === opener || inCard(next)) return;
+    if (openerAt(event.target) === opener || inCard(event.target)) closeSoon();
+  });
+
+  // Keyboard: the card follows focus onto a logo and leaves with it.
+  document.addEventListener("focusin", (event) => {
+    const button = openerAt(event.target);
+    if (button?.matches(":focus-visible")) open(button);
+  });
+
+  document.addEventListener("focusout", (event) => {
+    if (!opener) return;
+    const next = event.relatedTarget;
+    if (openerAt(next) === opener || inCard(next)) return;
+    closeSoon();
+  });
+
+  // Touch and click: a tap on the logo toggles the card, a tap elsewhere
+  // closes it.
+  document.addEventListener("click", (event) => {
+    const button = openerAt(event.target);
+    if (button) {
+      if (button === opener && event.detail > 0 && lastPointer === "touch") close();
+      else open(button);
       return;
     }
-
-    // A click on the dialog element itself lands on the backdrop.
-    const dialog = dialogEl();
-    if (dialog?.open && (target === dialog || target.closest(".pm-close"))) {
-      dialog.close();
-    }
+    if (opener && !inCard(event.target)) close();
   });
+
+  let lastPointer = "mouse";
+  document.addEventListener(
+    "pointerdown",
+    (event) => {
+      lastPointer = event.pointerType;
+    },
+    true,
+  );
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && opener) close();
+  });
+
+  window.addEventListener("scroll", place, { passive: true });
+  window.addEventListener("resize", place);
+  document.addEventListener("astro:before-swap", close);
 </script>
