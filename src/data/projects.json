@@ -4,6 +4,7 @@
     "projects": [
       {
         "name": "Slotendar",
+        "summary": "Appointment booking for service businesses.",
         "description": "Appointment booking for service businesses, with public booking pages, a shared staff diary, payments, and automated reminders",
         "link": "https://www.slotendar.com/",
         "logo": "/project-logos/slotendar.svg",
@@ -21,6 +22,7 @@
       },
       {
         "name": "TuxCMS",
+        "summary": "A CMS for editing a business website on the live page.",
         "description": "A CMS for one business website: edit pages on the live preview in a React dashboard, store content with a Laravel API, and publish as plain static HTML",
         "link": "https://tuxcms.com/",
         "logo": "/project-logos/tuxcms.svg",
@@ -37,6 +39,7 @@
       },
       {
         "name": "Yila",
+        "summary": "An app for calling home from abroad.",
         "description": "An app for calling home from abroad, starting with Nigeria. Native iPhone app in SwiftUI, with a waitlist site built as a TuxCMS theme",
         "link": "https://getyila.com/",
         "logo": "/project-logos/yila.png",
