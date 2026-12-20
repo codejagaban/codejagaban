@@ -32,6 +32,19 @@
           "MySQL",
           "Blade"
         ]
+      },
+      {
+        "name": "Yila",
+        "description": "An app for calling home from abroad, starting with Nigeria. Native iPhone app in SwiftUI, with a waitlist site built as a TuxCMS theme",
+        "link": "https://getyila.com/",
+        "technologies": [
+          "Swift",
+          "SwiftUI",
+          "iOS",
+          "TuxCMS",
+          "Blade",
+          "JavaScript"
+        ]
       }
     ]
   },
