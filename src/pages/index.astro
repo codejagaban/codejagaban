@@ -4,11 +4,11 @@ import AnimatedShow from "../components/AnimatedShow";
 import blogData from "../data/blog.json";
 import projectsData from "../data/projects.json";
 import talksData from "../data/talks.json";
-import ProjectModal from "../components/ProjectModal.astro";
+import ProjectTooltip from "../components/ProjectTooltip.astro";
 
 const recentPosts = blogData.posts.slice(0, 5);
 const recentTalks = talksData.slice(0, 3);
-// The side projects named in the "now" list carry their logo, which opens the project modal.
+// The side projects named in the "now" list carry their logo, which shows the project tooltip.
 const sideProjects = projectsData.flatMap(
   (section): { name: string; logo?: string }[] =>
     section.projects,
@@ -194,7 +194,7 @@ const workCompanies = [
       </AnimatedShow>
     </div>
   </section>
-  <ProjectModal />
+  <ProjectTooltip />
 </Layout>
 
 <style>

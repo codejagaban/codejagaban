@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import projectsData from "../data/projects.json";
 import AnimatedShow from "../components/AnimatedShow";
-import ProjectModal from "../components/ProjectModal.astro";
+import ProjectTooltip from "../components/ProjectTooltip.astro";
 
 // Not every project has a logo, so the two fields are optional.
 type Project = {
@@ -118,7 +118,7 @@ const labelFor = (section: string) => {
       </AnimatedShow>
     </div>
   </section>
-  <ProjectModal />
+  <ProjectTooltip />
 </Layout>
 
 <style>
@@ -200,7 +200,7 @@ const labelFor = (section: string) => {
   }
 
   /* The whole row is the target, so the name's rule answers a hover anywhere
-     in it, except over the logo, which opens the modal instead. */
+     in it, except over the logo, which shows the tooltip instead. */
   .project-row:hover:not(:has(.logo-button:hover)) .link-underline {
     background-size: 100% 1px, 100% 1px;
     background-position: left 0 bottom 0, left 0 bottom 0;
