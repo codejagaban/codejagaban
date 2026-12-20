@@ -39,16 +39,14 @@
       },
       {
         "name": "Yila",
-        "summary": "An app for calling home from abroad.",
-        "description": "An app for calling home from abroad, starting with Nigeria. Native iPhone app in SwiftUI",
+        "summary": "An app for Africans in the diaspora to call home.",
+        "description": "An app for Africans in the diaspora to call home with no hassle",
         "link": "https://getyila.com/",
         "logo": "/project-logos/yila.png",
         "technologies": [
           "Swift",
           "SwiftUI",
-          "iOS",
-          "Blade",
-          "JavaScript"
+          "iOS"
         ]
       },
       {
