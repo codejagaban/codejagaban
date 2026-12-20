@@ -2,14 +2,18 @@
 import Layout from "../layouts/Layout.astro";
 import AnimatedShow from "../components/AnimatedShow";
 import blogData from "../data/blog.json";
-import projectsData from "../data/projects.json";
 import talksData from "../data/talks.json";
 
 const recentPosts = blogData.posts.slice(0, 5);
 const recentTalks = talksData.slice(0, 3);
-const engineering =
-  projectsData.find((p) => p.section === "Engineering Projects")?.projects ?? [];
-const workCompanies = ["Uploadcare", ...engineering.map((p) => p.name)];
+const workCompanies = [
+  "Uploadcare",
+  "Finanzchef24",
+  "Camino Financial",
+  "SpotPet",
+  "BSCS",
+  "Alpro Foundation",
+];
 ---
 
 <Layout
