@@ -17,6 +17,21 @@
           "Stripe Connect",
           "Resend"
         ]
+      },
+      {
+        "name": "TuxCMS",
+        "description": "A CMS for one business website: edit pages on the live preview in a React dashboard, store content with a Laravel API, and publish as plain static HTML",
+        "link": "https://github.com/codejagaban/tuxcms",
+        "technologies": [
+          "PHP",
+          "Laravel",
+          "React 19",
+          "TypeScript",
+          "Vite",
+          "Tailwind CSS",
+          "MySQL",
+          "Blade"
+        ]
       }
     ]
   },
