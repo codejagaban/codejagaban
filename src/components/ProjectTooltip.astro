@@ -41,30 +41,28 @@ const byName = Object.fromEntries(
     box-shadow:
       0 0 0 1px var(--tip-ring),
       0 10px 20px -12px var(--tip-shade);
-    /* Closed: faded out and drawn back toward the link it points at. */
+    /* Closed: faded out and resting a few pixels toward the link. */
     visibility: hidden;
     opacity: 0;
-    transform: translateY(6px) scale(0.94);
-    transform-origin: var(--pointer-x, 50%) calc(100% + 5px);
+    transform: translateY(4px);
     transition:
-      opacity 140ms ease-out,
-      transform 140ms ease-out,
-      visibility 0s linear 140ms;
+      opacity 220ms ease,
+      transform 220ms ease,
+      visibility 0s linear 220ms;
   }
 
   .project-tip[data-side="bottom"] {
-    transform: translateY(-6px) scale(0.94);
-    transform-origin: var(--pointer-x, 50%) -5px;
+    transform: translateY(-4px);
   }
 
-  /* Open: it grows out of its pointer and settles with a slight overshoot. */
+  /* Open: a slow fade with a short, even glide into place. */
   .project-tip[data-open] {
     visibility: visible;
     opacity: 1;
     transform: none;
     transition:
-      opacity 160ms ease-out,
-      transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1.25),
+      opacity 320ms ease,
+      transform 320ms cubic-bezier(0.22, 0.61, 0.36, 1),
       visibility 0s;
   }
 
