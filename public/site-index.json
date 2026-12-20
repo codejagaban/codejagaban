@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-06T18:51:20.563Z",
+  "generated": "2026-12-20T22:53:17.022Z",
   "site": {
     "url": "https://jamin.sh",
     "title": "Trust Jamin – Technical Writer & Developer Advocate",
@@ -32,6 +32,20 @@
     }
   ],
   "posts": [
+    {
+      "title": "Build vs buy file upload: 3-year cost of vibe coding",
+      "url": "https://uploadcare.com/blog/build-vs-buy-file-upload-three-year-cost-vibe-coding/",
+      "date": "2026",
+      "source": "Uploadcare",
+      "excerpt": null
+    },
+    {
+      "title": "How to add an AI image editor to your Next.js app with Uploadcare",
+      "url": "https://uploadcare.com/blog/add-ai-image-editor-nextjs-uploadcare/",
+      "date": "2026",
+      "source": "Uploadcare",
+      "excerpt": null
+    },
     {
       "title": "How to upload files in Framer using the Uploadcare component",
       "url": "https://uploadcare.com/blog/how-to-upload-files-in-framer-uploadcare/",
@@ -527,7 +541,7 @@
       "url": "https://blog.jamin.sh/how-to-deploy-directus-to-rendercom",
       "date": "2024",
       "source": "Personal Blog",
-      "excerpt": "Directus is an open-source backend-as-a-service platform that offers a user-friendly interface that simplifies building fully functional backend services, APIs, and graphQL endpoints. This ease of use extends to Render, a fully managed cloud platform..."
+      "excerpt": "Directus is an open-source backend-as-a-service platform that offers a user-friendly interface that simplifies building fully functional backend services…"
     },
     {
       "title": "Building a Hotel Booking System with Directus, Next.js, and Stripe",
@@ -548,7 +562,7 @@
       "url": "https://blog.jamin.sh/what-is-cross-browser-compatibility-and-why-should-you-care",
       "date": "2024",
       "source": "Personal Blog",
-      "excerpt": "Picture this scenario: You worked hard to build your company&#x27;s website or app, and it worked. It seems to be functioning. A few days later, the product team informed you that people reported that the website looked terrible on the Edge browser in Win..."
+      "excerpt": "Picture this scenario: You worked hard to build your company&#x27;s website or app, and it worked. It seems to be functioning. A few days later, the product…"
     },
     {
       "title": "How to build a news aggregator with Next.js, Resend, and Apify",
@@ -611,28 +625,28 @@
       "url": "https://blog.jamin.sh/mastering-generics-in-typescript",
       "date": "2023",
       "source": "Personal Blog",
-      "excerpt": "Generics are one of the superpowers of TypeScript, and while they might look scary if one has little or no knowledge about them, they can be life-saving when understood and used correctly. Mastering generics in TypeScript can significantly enhance on..."
+      "excerpt": "Generics are one of the superpowers of TypeScript, and while they might look scary if one has little or no knowledge about them, they can be life-saving…"
     },
     {
       "title": "The Differences Between Type and Interface in Typescript",
       "url": "https://blog.jamin.sh/the-differences-between-type-and-interface-in-typescript",
       "date": "2023",
       "source": "Personal Blog",
-      "excerpt": "Typescript is a superset of JavaScript that incorporates static typing, making detecting errors simpler and producing more maintainable code.\nTypes and interfaces in Typescript represent two distinct methods for defining the structure and shape of va..."
+      "excerpt": "Typescript is a superset of JavaScript that incorporates static typing, making detecting errors simpler and producing more maintainable code. Types and…"
     },
     {
       "title": "How to Send Custom Emails from Netlify: A Step-by-Step Guide",
       "url": "https://blog.jamin.sh/how-to-send-custom-emails-from-netlify-a-step-by-step-guide",
       "date": "2023",
       "source": "Personal Blog",
-      "excerpt": "This article explains how to send custom emails from shared hosting while your site is hosted on Netlify.\nImagine this scenario: you have a website hosted on Netlify and want to send custom emails using your domain name, e.g., yourname@domain.com, so..."
+      "excerpt": "This article explains how to send custom emails from shared hosting while your site is hosted on Netlify. Imagine this scenario: you have a website hosted…"
     },
     {
       "title": "Effectiveness of Developer Relations Programs: A Study of MongoDB, AWS, and Vercel",
       "url": "https://blog.jamin.sh/effectiveness-of-developer-relations-programs-a-study-of-mongodb-aws-and-vercel",
       "date": "2023",
       "source": "Personal Blog",
-      "excerpt": "As part of a challenge I started called #90DaysofDevRel, I&#x27;ve been learning about developer relations for some weeks and was given the task of researching and writing a report regarding three developer companies, their developer relations programs, a..."
+      "excerpt": "As part of a challenge I started called #90DaysofDevRel, I&#x27;ve been learning about developer relations for some weeks and was given the task of researching…"
     },
     {
       "title": "How to Contribute to Community Leaders Cm-Tools Repository!",
