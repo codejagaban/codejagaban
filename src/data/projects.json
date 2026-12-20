@@ -6,6 +6,8 @@
         "name": "Slotendar",
         "description": "Appointment booking for service businesses, with public booking pages, a shared staff diary, payments, and automated reminders",
         "link": "https://www.slotendar.com/",
+        "logo": "/project-logos/slotendar.svg",
+        "summary": "Appointment booking for service businesses",
         "technologies": [
           "TypeScript",
           "Next.js 16",
@@ -22,6 +24,8 @@
         "name": "TuxCMS",
         "description": "A CMS for one business website: edit pages on the live preview in a React dashboard, store content with a Laravel API, and publish as plain static HTML",
         "link": "https://github.com/codejagaban/tuxcms",
+        "logo": "/project-logos/tuxcms.svg",
+        "summary": "A CMS for one business website",
         "technologies": [
           "PHP",
           "Laravel",
@@ -37,6 +41,8 @@
         "name": "Yila",
         "description": "An app for calling home from abroad, starting with Nigeria. Native iPhone app in SwiftUI, with a waitlist site built as a TuxCMS theme",
         "link": "https://getyila.com/",
+        "logo": "/project-logos/yila.png",
+        "summary": "An app for calling home from abroad",
         "technologies": [
           "Swift",
           "SwiftUI",
@@ -88,6 +94,8 @@
         "name": "Finanzchef24",
         "description": "An insurance as a service platform tailored to protect small-medium businesses and startups",
         "link": "https://www.finanzchef24.de/",
+        "logo": "/project-logos/finanzchef24.png",
+        "summary": "Insurance platform for small businesses",
         "image": "https://ik.imagekit.io/ibfrpyqbkis/Screenshot_2021-12-04_at_2.52.16_PM_LrRDBecUlDV.png",
         "technologies": [
           "TypeScript",
@@ -105,6 +113,8 @@
         "name": "Camino Financial",
         "description": "Camino Financial helps overlooked minority business owners fund their dreams by offering loans at very low interest rates",
         "link": "https://www.caminofinancial.com",
+        "logo": "/project-logos/camino-financial.svg",
+        "summary": "Loans for minority-owned small businesses",
         "imageUrl": "https://ik.imagekit.io/ibfrpyqbkis/Screenshot_2022-05-15_at_1.17.31_AM_Q4gB2wAe9.png?ik-sdk-version=javascript-1.4.3&updatedAt=1652574114733",
         "technologies": [
           "TypeScript",
@@ -123,6 +133,8 @@
         "name": "SpotPet",
         "description": "Pet insurance tailored to protect Dogs and Cats",
         "link": "https://spotpetins.com/",
+        "logo": "/project-logos/spotpet.svg",
+        "summary": "Pet insurance for dogs and cats",
         "image": "https://ik.imagekit.io/ibfrpyqbkis/Screenshot_2021-12-04_at_2.51.46_PM_8l4u0P1JU.png",
         "technologies": [
           "TypeScript",
@@ -139,6 +151,8 @@
         "name": "BSCS",
         "description": "A long-term science education reform initiative of the American Association for the Advancement of Science.",
         "link": "https://bscs-flora.vercel.app/",
+        "logo": "/project-logos/bscs.png",
+        "summary": "Science education reform initiative",
         "image": "https://ik.imagekit.io/ibfrpyqbkis/Screenshot_2021-12-04_at_2.48.44_PM_6qPpFt-K8nq.png",
         "technologies": [
           "TypeScript",
@@ -153,6 +167,8 @@
         "name": "Alpro Foundation",
         "description": "Alpro Foundation provides some of the latest must-read scientific publications and reports on plant-based eating",
         "link": "https://www.alprofoundation.org/",
+        "logo": "/project-logos/alpro-foundation.png",
+        "summary": "Research on plant-based eating",
         "image": "https://ik.imagekit.io/ibfrpyqbkis/Screenshot_2022-07-15_at_9.16.00_AM_A7o4MRJMu.png?ik-sdk-version=javascript-1.4.3&updatedAt=1657873010480",
         "technologies": [
           "TypeScript",
