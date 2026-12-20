@@ -54,33 +54,28 @@ const labelFor = (section: string) => {
                   <li class="project">
                     <div class="project-row">
                       <div class="project-head">
-                        <span class="project-title">
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          class="project-title"
+                          data-project={project.logo ? project.name : undefined}
+                        >
                           {project.logo ? (
-                            <button
-                              type="button"
-                              class="project-logo logo-button"
-                              data-project={project.name}
-                              aria-label={`About ${project.name}`}
-                            >
-                              <img
-                                src={project.logo}
-                                alt=""
-                                width="18"
-                                height="18"
-                                loading="lazy"
-                                decoding="async"
-                              />
-                            </button>
+                            <img
+                              class="project-logo"
+                              src={project.logo}
+                              alt=""
+                              width="18"
+                              height="18"
+                              loading="lazy"
+                              decoding="async"
+                            />
                           ) : (
                             <span class="project-logo" />
                           )}
-                          <a
-                            href={project.link}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="project-link project-name link-underline"
-                          >{project.name}</a>
-                        </span>
+                          <span class="project-name link-underline">{project.name}</span>
+                        </a>
                         <span class="arrow">↗</span>
                       </div>
                       <p class="project-desc">{project.description}</p>
@@ -94,6 +89,14 @@ const labelFor = (section: string) => {
                           </span>
                         )}
                       </div>
+                      <a
+                        class="row-link"
+                        href={project.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        tabindex="-1"
+                        aria-hidden="true"
+                      ></a>
                     </div>
                   </li>
                 ))}
@@ -148,21 +151,12 @@ const labelFor = (section: string) => {
     transition: color var(--transition-base);
   }
 
-  /* The name is the link, stretched over the whole row so a click anywhere
-     in it follows the link. The logo button sits above that layer. */
-  .project-link {
-    text-decoration: none;
-  }
-
-  .project-link::after {
-    content: "";
+  /* The logo and name are the link. A second, unlabelled copy of it covers
+     the row, so a click anywhere in the row follows the link too; the real
+     one sits above that layer. */
+  .row-link {
     position: absolute;
     inset: 0;
-  }
-
-  .project-row .logo-button {
-    position: relative;
-    z-index: 1;
   }
 
   .project-head {
@@ -175,10 +169,13 @@ const labelFor = (section: string) => {
   /* The name sets the baseline the arrow lines up with; the logo centres
      itself against that line without taking part in it. */
   .project-title {
+    position: relative;
+    z-index: 1;
     display: inline-flex;
     align-items: baseline;
     gap: 0.6rem;
     min-width: 0;
+    text-decoration: none;
   }
 
   /* Every row keeps this slot, logo or not, so the names share one edge. */
@@ -188,6 +185,9 @@ const labelFor = (section: string) => {
     display: block;
     width: 1.125rem;
     height: 1.125rem;
+    object-fit: contain;
+    /* The line's centre sits a hair under the middle of the capitals. */
+    translate: 0 -0.0625rem;
   }
 
   .project-name {
@@ -200,13 +200,13 @@ const labelFor = (section: string) => {
   }
 
   /* The whole row is the target, so the name's rule answers a hover anywhere
-     in it, except over the logo, which shows the tooltip instead. */
-  .project-row:hover:not(:has(.logo-button:hover)) .link-underline {
+     in it. */
+  .project-row:hover .link-underline {
     background-size: 100% 1px, 100% 1px;
     background-position: left 0 bottom 0, left 0 bottom 0;
   }
 
-  .project-row:hover:not(:has(.logo-button:hover)) .arrow {
+  .project-row:hover .arrow {
     transform: translate(2px, -2px);
   }
 
@@ -261,7 +261,7 @@ const labelFor = (section: string) => {
     color: var(--color-text-subtle);
   }
 
-  .project-row:hover:not(:has(.logo-button:hover)) .arrow,
+  .project-row:hover .arrow,
   .github-link:hover .arrow {
     color: var(--color-text);
   }

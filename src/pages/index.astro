@@ -70,30 +70,32 @@ const workCompanies = [
               >.
             </li>
             <li>
-              Building <span class="inline-brand"
-                ><button
-                  type="button"
-                  class="inline-logo logo-button"
-                  data-project="Yila"
-                  aria-label="About Yila"
-                  ><img src={yila?.logo} alt="" width="16" height="16" /></button
-                ><a
-                  href="https://getyila.com/"
-                  target="_blank"
-                  rel="noopener noreferrer">Yila</a
-                ></span
-              > and <span class="inline-brand"
-                ><button
-                  type="button"
-                  class="inline-logo logo-button"
-                  data-project="TuxCMS"
-                  aria-label="About TuxCMS"
-                  ><img src={tuxcms?.logo} alt="" width="16" height="16" /></button
-                ><a
-                  href="https://tuxcms.com/"
-                  target="_blank"
-                  rel="noopener noreferrer">TuxCMS</a
-                ></span
+              Building <a
+                class="inline-brand"
+                data-project="Yila"
+                href="https://getyila.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><img
+                  class="inline-logo"
+                  src={yila?.logo}
+                  alt=""
+                  width="16"
+                  height="16"
+                />Yila</a
+              > and <a
+                class="inline-brand"
+                data-project="TuxCMS"
+                href="https://tuxcms.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                ><img
+                  class="inline-logo"
+                  src={tuxcms?.logo}
+                  alt=""
+                  width="16"
+                  height="16"
+                />TuxCMS</a
               > on the side.
             </li>
           </ul>
@@ -226,17 +228,21 @@ const workCompanies = [
     text-decoration-color: var(--color-border-hover);
   }
 
-  /* A project's logo travels with its name and never wraps away from it. */
+  /* A project's logo and name are one link, and never wrap apart. */
   .inline-brand {
     white-space: nowrap;
   }
 
+  /* Centred on the capitals beside it: the box is 0.9em tall, so it drops
+     by half of what it stands taller than a capital. */
   .inline-logo {
     display: inline-block;
-    width: 1.05em;
-    height: 1.05em;
+    width: 0.9em;
+    height: 0.9em;
     margin-right: 0.35em;
-    vertical-align: -0.17em;
+    object-fit: contain;
+    vertical-align: -0.1em;
+    vertical-align: calc((1cap - 0.9em) / 2);
   }
 
   .work-list {
