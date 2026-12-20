@@ -22,31 +22,35 @@ const byName = Object.fromEntries(
 
 <style>
   /* Placed by the script, which sets top, left and where the pointer sits.
-     It only describes, so the pointer passes straight through it. */
-  .project-tip {
-    --tip-surface: #ffffff;
-    --tip-ring: rgb(0 0 0 / 0.08);
-    --tip-shade: rgb(0 0 0 / 0.16);
+     It only describes, so the pointer passes straight through it.
 
+     The glass itself never changes opacity: a see-through element stops
+     blurring what is behind it, so the blur would snap in at the end of a
+     fade. Its fill, blur, edge and text each ease in instead. */
+  .project-tip {
     position: fixed;
-    z-index: 40;
+    z-index: 110;
     width: max-content;
     max-width: min(26rem, calc(100vw - 2rem));
     padding: 0.75rem 1.2rem 0.8rem;
-    border-radius: 10px;
-    background: var(--tip-surface);
+    border-radius: 12px;
     color: var(--color-text);
     pointer-events: none;
-    /* One light from above: a hairline ring and a low, tight fall-off. */
-    box-shadow:
-      0 0 0 1px var(--tip-ring),
-      0 10px 20px -12px var(--tip-shade);
-    /* Closed: faded out and resting a few pixels toward the link. */
+    /* Closed: clear, and resting a few pixels toward the link. */
     visibility: hidden;
-    opacity: 0;
+    background: transparent;
+    backdrop-filter: blur(0) saturate(1);
+    -webkit-backdrop-filter: blur(0) saturate(1);
+    box-shadow:
+      inset 0 0 0 1px transparent,
+      inset 0 1px 0 transparent,
+      0 12px 24px -14px transparent;
     transform: translateY(4px);
     transition:
-      opacity 220ms ease,
+      background-color 220ms ease,
+      backdrop-filter 220ms ease,
+      -webkit-backdrop-filter 220ms ease,
+      box-shadow 220ms ease,
       transform 220ms ease,
       visibility 0s linear 220ms;
   }
@@ -55,39 +59,49 @@ const byName = Object.fromEntries(
     transform: translateY(-4px);
   }
 
-  /* Open: a slow fade with a short, even glide into place. */
+  /* Open: the glass comes up slowly with a short, even glide into place.
+     Its edge is a hairline, a lit top lip, and one low shadow. */
   .project-tip[data-open] {
     visibility: visible;
-    opacity: 1;
+    background: var(--glass-fill);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow:
+      inset 0 0 0 1px var(--glass-edge),
+      inset 0 1px 0 var(--glass-lip),
+      0 12px 24px -14px var(--glass-shade);
     transform: none;
     transition:
-      opacity 320ms ease,
+      background-color 320ms ease,
+      backdrop-filter 320ms ease,
+      -webkit-backdrop-filter 320ms ease,
+      box-shadow 320ms ease,
       transform 320ms cubic-bezier(0.22, 0.61, 0.36, 1),
       visibility 0s;
+  }
+
+  .project-tip > p,
+  .project-tip::after {
+    opacity: 0;
+    transition: opacity 220ms ease;
+  }
+
+  .project-tip[data-open] > p,
+  .project-tip[data-open]::after {
+    opacity: 1;
+    transition-duration: 320ms;
   }
 
   @media (prefers-reduced-motion: reduce) {
     .project-tip,
     .project-tip[data-side="bottom"] {
       transform: none;
-      transition: opacity 120ms linear, visibility 0s linear 120ms;
-    }
-
-    .project-tip[data-open] {
-      transition: opacity 120ms linear, visibility 0s;
     }
   }
 
-  @media (prefers-color-scheme: dark) {
-    .project-tip {
-      --tip-surface: #161616;
-      --tip-ring: rgb(255 255 255 / 0.1);
-      --tip-shade: rgb(0 0 0 / 0.6);
-    }
-  }
-
-  /* The pointer: a small square turned on its corner, tucked under the edge
-     that faces the link. */
+  /* The pointer: a small square of the same glass turned on its corner and
+     cut along the body's edge, so only the half outside it shows and the two
+     never stack. Its two outer sides carry the hairline. */
   .project-tip::after {
     content: "";
     position: absolute;
@@ -95,20 +109,23 @@ const byName = Object.fromEntries(
     width: 10px;
     height: 10px;
     margin-left: -5px;
-    background: var(--tip-surface);
+    background: var(--glass-fill);
+    border: 0 solid var(--glass-edge);
     transform: rotate(45deg);
   }
 
   .project-tip[data-side="top"]::after {
     bottom: -5px;
+    border-width: 0 1px 1px 0;
     border-bottom-right-radius: 2px;
-    box-shadow: 1px 1px 0 0 var(--tip-ring);
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
   }
 
   .project-tip[data-side="bottom"]::after {
     top: -5px;
+    border-width: 1px 0 0 1px;
     border-top-left-radius: 2px;
-    box-shadow: -1px -1px 0 0 var(--tip-ring);
+    clip-path: polygon(0 0, 100% 0, 0 100%);
   }
 
   .pt-title {

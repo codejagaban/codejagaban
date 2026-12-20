@@ -79,6 +79,15 @@
   --container-width: 1200px;
   --container-narrow: 640px;
 
+  /* Glass - for surfaces that float over the page: a see-through fill, the
+     blur behind it, a hairline in the surface's own tone, a lit top lip and
+     one low shadow. */
+  --glass-fill: rgb(255 255 255 / 0.62);
+  --glass-blur: blur(18px) saturate(1.7);
+  --glass-edge: rgb(0 0 0 / 0.08);
+  --glass-lip: rgb(255 255 255 / 0.95);
+  --glass-shade: rgb(0 0 0 / 0.14);
+
   /* Transitions */
   --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-base: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -101,6 +110,11 @@
 
     --color-accent: #f0f0f0;
     --color-accent-hover: #cccccc;
+
+    --glass-fill: rgb(16 16 16 / 0.6);
+    --glass-edge: rgb(255 255 255 / 0.1);
+    --glass-lip: rgb(255 255 255 / 0.14);
+    --glass-shade: rgb(0 0 0 / 0.55);
   }
 }
 
