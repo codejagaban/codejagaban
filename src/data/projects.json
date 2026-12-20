@@ -45,6 +45,18 @@
           "Blade",
           "JavaScript"
         ]
+      },
+      {
+        "name": "dev-tutorial-skill",
+        "description": "A Claude Skill for writing and editing developer tutorials, how-to guides, and technical blog posts in a consistent, friendly voice",
+        "link": "https://github.com/codejagaban/dev-tutorial-skill",
+        "technologies": [
+          "Claude Skills",
+          "Markdown",
+          "Technical Writing",
+          "SEO",
+          "GEO"
+        ]
       }
     ]
   },
