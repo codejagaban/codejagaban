@@ -65,7 +65,7 @@ async function main() {
     generated: new Date().toISOString(),
     site: {
       url: 'https://jamin.sh',
-      title: 'Trust Jamin – Technical Writer & Developer Advocate',
+      title: 'Trust Jamin – Software Engineer & Developer Advocate',
       description:
         'Trust Jamin is a senior software engineer, technical writer, and developer advocate focused on building developer-first content, tools, and communities.',
     },
