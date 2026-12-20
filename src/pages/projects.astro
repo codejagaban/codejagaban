@@ -19,7 +19,6 @@ const labelFor = (section: string) => {
   const map: Record<string, string> = {
     "Current Project": "— now",
     "Personal Projects": "— personal",
-    "Engineering Projects": "— engineering",
   };
   return map[section] ?? `— ${section.toLowerCase()}`;
 };
