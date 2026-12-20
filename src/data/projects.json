@@ -23,7 +23,7 @@
       {
         "name": "TuxCMS",
         "description": "A CMS for one business website: edit pages on the live preview in a React dashboard, store content with a Laravel API, and publish as plain static HTML",
-        "link": "https://github.com/codejagaban/tuxcms",
+        "link": "https://tuxcms.com/",
         "logo": "/project-logos/tuxcms.svg",
         "summary": "A CMS for one business website",
         "technologies": [
