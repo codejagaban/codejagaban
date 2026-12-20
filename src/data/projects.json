@@ -40,14 +40,13 @@
       {
         "name": "Yila",
         "summary": "An app for calling home from abroad.",
-        "description": "An app for calling home from abroad, starting with Nigeria. Native iPhone app in SwiftUI, with a waitlist site built as a TuxCMS theme",
+        "description": "An app for calling home from abroad, starting with Nigeria. Native iPhone app in SwiftUI",
         "link": "https://getyila.com/",
         "logo": "/project-logos/yila.png",
         "technologies": [
           "Swift",
           "SwiftUI",
           "iOS",
-          "TuxCMS",
           "Blade",
           "JavaScript"
         ]
