@@ -4,13 +4,13 @@ import AnimatedShow from "../components/AnimatedShow";
 import blogData from "../data/blog.json";
 import projectsData from "../data/projects.json";
 import talksData from "../data/talks.json";
-import CursorTip from "../components/CursorTip.astro";
+import ProjectModal from "../components/ProjectModal.astro";
 
 const recentPosts = blogData.posts.slice(0, 5);
 const recentTalks = talksData.slice(0, 3);
-// The side projects named in the "now" list carry their logo and tooltip.
+// The side projects named in the "now" list carry their logo, which opens the project modal.
 const sideProjects = projectsData.flatMap(
-  (section): { name: string; logo?: string; summary?: string }[] =>
+  (section): { name: string; logo?: string }[] =>
     section.projects,
 );
 const yila = sideProjects.find((p) => p.name === "Yila");
@@ -64,27 +64,25 @@ const workCompanies = [
             <li>Speaking at CityJS London 2026.</li>
             <li>
               Building <span class="inline-brand"
-                ><img
-                  class="inline-logo"
-                  src={yila?.logo}
-                  alt=""
-                  width="16"
-                  height="16"
-                  data-tip={yila?.summary}
-                /><a
+                ><button
+                  type="button"
+                  class="inline-logo logo-button"
+                  data-project="Yila"
+                  aria-label="About Yila"
+                  ><img src={yila?.logo} alt="" width="16" height="16" /></button
+                ><a
                   href="https://getyila.com/"
                   target="_blank"
                   rel="noopener noreferrer">Yila</a
                 ></span
               > and <span class="inline-brand"
-                ><img
-                  class="inline-logo"
-                  src={tuxcms?.logo}
-                  alt=""
-                  width="16"
-                  height="16"
-                  data-tip={tuxcms?.summary}
-                /><a
+                ><button
+                  type="button"
+                  class="inline-logo logo-button"
+                  data-project="TuxCMS"
+                  aria-label="About TuxCMS"
+                  ><img src={tuxcms?.logo} alt="" width="16" height="16" /></button
+                ><a
                   href="https://tuxcms.com/"
                   target="_blank"
                   rel="noopener noreferrer">TuxCMS</a
@@ -189,7 +187,7 @@ const workCompanies = [
       </AnimatedShow>
     </div>
   </section>
-  <CursorTip />
+  <ProjectModal />
 </Layout>
 
 <style>
@@ -232,7 +230,6 @@ const workCompanies = [
     height: 1.05em;
     margin-right: 0.35em;
     vertical-align: -0.17em;
-    object-fit: contain;
   }
 
   .work-list {

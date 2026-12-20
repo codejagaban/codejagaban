@@ -1,0 +1,240 @@
+---
+// A small dialog that says what a project is. Any button carrying
+// data-project="<name>" opens it for that project.
+import projectsData from "../data/projects.json";
+
+type Project = {
+  name: string;
+  description: string;
+  link: string;
+  logo?: string;
+  technologies: string[];
+};
+
+const all: Project[] = projectsData.flatMap((section) => section.projects);
+const byName = Object.fromEntries(
+  all
+    .filter((project) => project.logo)
+    .map(({ name, description, link, logo, technologies }) => [
+      name,
+      { description, link, logo, technologies },
+    ]),
+);
+---
+
+<dialog class="project-modal" aria-labelledby="project-modal-name">
+  <div class="pm-body">
+    <header class="pm-head">
+      <img class="pm-logo" src="" alt="" width="28" height="28" />
+      <h2 class="pm-name" id="project-modal-name"></h2>
+      <button type="button" class="pm-close">close</button>
+    </header>
+    <p class="pm-desc"></p>
+    <p class="pm-tech"></p>
+    <a class="pm-link link-underline" href="" target="_blank" rel="noopener noreferrer"
+      ><span class="pm-host"></span> <span class="arrow">↗</span></a
+    >
+  </div>
+</dialog>
+
+<script type="application/json" id="project-modal-data" set:html={JSON.stringify(byName)} />
+
+<style>
+  .project-modal {
+    width: min(24rem, calc(100vw - 2rem));
+    max-height: calc(100dvh - 2rem);
+    /* The site's reset zeroes margins, which would pin the dialog to a corner. */
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--color-border-hover);
+    background: var(--color-bg-elevated);
+    color: var(--color-text);
+    overflow: auto;
+  }
+
+  .project-modal::backdrop {
+    background: rgb(0 0 0 / 0.5);
+    background: color-mix(in srgb, var(--color-bg) 80%, transparent);
+  }
+
+  /* Only the position eases in, so the dialog is readable from its first
+     frame whether or not the animation runs. */
+  .project-modal[open] {
+    animation: pm-rise var(--transition-base);
+  }
+
+  @keyframes pm-rise {
+    from {
+      transform: translateY(10px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-modal[open] {
+      animation: none;
+    }
+  }
+
+  .pm-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.35rem 1.5rem 1.5rem;
+  }
+
+  .pm-head {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .pm-logo {
+    flex: none;
+    width: 1.75rem;
+    height: 1.75rem;
+    object-fit: contain;
+  }
+
+  .pm-name {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .pm-close {
+    margin-left: auto;
+    padding: 0.35rem 0;
+    border: 0;
+    background: none;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    cursor: pointer;
+    transition: color var(--transition-base);
+  }
+
+  .pm-close:hover {
+    color: var(--color-text);
+  }
+
+  .pm-desc {
+    margin: 0;
+    max-width: none;
+    font-size: var(--text-sm);
+    line-height: 1.7;
+    color: var(--color-text-muted);
+  }
+
+  .pm-tech {
+    margin: 0;
+    max-width: none;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    line-height: 1.7;
+    color: var(--color-text-subtle);
+    text-transform: lowercase;
+  }
+
+  .pm-link {
+    align-self: flex-start;
+    font-size: var(--text-sm);
+    color: var(--color-text);
+  }
+
+  .pm-link .arrow {
+    margin-left: 0.15em;
+    color: var(--color-text-subtle);
+  }
+
+  .pm-link:hover .arrow {
+    color: var(--color-text);
+    transform: translate(2px, -2px);
+  }
+</style>
+
+<!-- The buttons live in the pages that use this component, outside its scoped
+     styles, so their rules are global. -->
+<style is:global>
+  .logo-button {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transition: opacity var(--transition-base);
+  }
+
+  .logo-button img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .logo-button:hover {
+    opacity: 0.6;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .logo-button {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  type Entry = {
+    description: string;
+    link: string;
+    logo: string;
+    technologies: string[];
+  };
+
+  // Looked up on each click, because page transitions swap the dialog out.
+  const dialogEl = () =>
+    document.querySelector<HTMLDialogElement>("dialog.project-modal");
+
+  const entryFor = (name: string): Entry | undefined => {
+    const raw = document.getElementById("project-modal-data")?.textContent;
+    return raw ? JSON.parse(raw)[name] : undefined;
+  };
+
+  const open = (name: string) => {
+    const dialog = dialogEl();
+    const entry = entryFor(name);
+    if (!dialog || !entry) return;
+
+    const set = (selector: string, text: string) => {
+      const el = dialog.querySelector(selector);
+      if (el) el.textContent = text;
+    };
+
+    dialog.querySelector<HTMLImageElement>(".pm-logo")!.src = entry.logo;
+    set(".pm-name", name);
+    set(".pm-desc", entry.description);
+    set(".pm-tech", entry.technologies.join(" · "));
+    set(".pm-host", new URL(entry.link).hostname.replace(/^www\./, ""));
+    dialog.querySelector<HTMLAnchorElement>(".pm-link")!.href = entry.link;
+
+    dialog.showModal();
+  };
+
+  document.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const opener = target.closest<HTMLElement>("[data-project]");
+    if (opener?.dataset.project) {
+      open(opener.dataset.project);
+      return;
+    }
+
+    // A click on the dialog element itself lands on the backdrop.
+    const dialog = dialogEl();
+    if (dialog?.open && (target === dialog || target.closest(".pm-close"))) {
+      dialog.close();
+    }
+  });
+</script>

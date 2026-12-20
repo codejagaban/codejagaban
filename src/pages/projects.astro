@@ -2,7 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import projectsData from "../data/projects.json";
 import AnimatedShow from "../components/AnimatedShow";
-import CursorTip from "../components/CursorTip.astro";
+import ProjectModal from "../components/ProjectModal.astro";
 
 // Not every project has a logo, so the two fields are optional.
 type Project = {
@@ -10,7 +10,6 @@ type Project = {
   description: string;
   link: string;
   logo?: string;
-  summary?: string;
   technologies: string[];
 };
 
@@ -53,16 +52,16 @@ const labelFor = (section: string) => {
               <ul class="project-list">
                 {section.projects.map((project) => (
                   <li class="project">
-                    <a
-                      href={project.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="project-row"
-                    >
+                    <div class="project-row">
                       <div class="project-head">
                         <span class="project-title">
-                          <span class="project-logo" data-tip={project.summary}>
-                            {project.logo && (
+                          {project.logo ? (
+                            <button
+                              type="button"
+                              class="project-logo logo-button"
+                              data-project={project.name}
+                              aria-label={`About ${project.name}`}
+                            >
                               <img
                                 src={project.logo}
                                 alt=""
@@ -71,9 +70,16 @@ const labelFor = (section: string) => {
                                 loading="lazy"
                                 decoding="async"
                               />
-                            )}
-                          </span>
-                          <span class="project-name link-underline">{project.name}</span>
+                            </button>
+                          ) : (
+                            <span class="project-logo" />
+                          )}
+                          <a
+                            href={project.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            class="project-link project-name link-underline"
+                          >{project.name}</a>
                         </span>
                         <span class="arrow">↗</span>
                       </div>
@@ -88,7 +94,7 @@ const labelFor = (section: string) => {
                           </span>
                         )}
                       </div>
-                    </a>
+                    </div>
                   </li>
                 ))}
               </ul>
@@ -112,7 +118,7 @@ const labelFor = (section: string) => {
       </AnimatedShow>
     </div>
   </section>
-  <CursorTip />
+  <ProjectModal />
 </Layout>
 
 <style>
@@ -137,9 +143,26 @@ const labelFor = (section: string) => {
     flex-direction: column;
     gap: var(--space-2xs);
     padding: var(--space-row-lg) 0;
-    text-decoration: none;
+    position: relative;
     color: var(--color-text);
     transition: color var(--transition-base);
+  }
+
+  /* The name is the link, stretched over the whole row so a click anywhere
+     in it follows the link. The logo button sits above that layer. */
+  .project-link {
+    text-decoration: none;
+  }
+
+  .project-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .project-row .logo-button {
+    position: relative;
+    z-index: 1;
   }
 
   .project-head {
@@ -167,13 +190,6 @@ const labelFor = (section: string) => {
     height: 1.125rem;
   }
 
-  .project-logo img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-
   .project-name {
     font-family: var(--font-sans);
     font-size: var(--text-base);
@@ -184,14 +200,13 @@ const labelFor = (section: string) => {
   }
 
   /* The whole row is the target, so the name's rule answers a hover anywhere
-     in it rather than only over the words themselves. */
-  .project-row:hover .link-underline,
-  .project-row:focus-visible .link-underline {
+     in it, except over the logo, which opens the modal instead. */
+  .project-row:hover:not(:has(.logo-button:hover)) .link-underline {
     background-size: 100% 1px, 100% 1px;
     background-position: left 0 bottom 0, left 0 bottom 0;
   }
 
-  .project-row:hover .arrow {
+  .project-row:hover:not(:has(.logo-button:hover)) .arrow {
     transform: translate(2px, -2px);
   }
 
@@ -246,7 +261,7 @@ const labelFor = (section: string) => {
     color: var(--color-text-subtle);
   }
 
-  .project-row:hover .arrow,
+  .project-row:hover:not(:has(.logo-button:hover)) .arrow,
   .github-link:hover .arrow {
     color: var(--color-text);
   }
