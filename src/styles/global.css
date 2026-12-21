@@ -202,7 +202,7 @@ a {
 
 a:hover {
   text-decoration-color: var(--color-text);
-  text-decoration-thickness: 2px;
+  text-decoration-thickness: 1.5px;
 }
 
 /* The underline wipe.
@@ -231,7 +231,7 @@ a:hover {
     );
   background-repeat: no-repeat;
   background-origin: content-box;
-  background-size: 0% 2px, 100% 1px;
+  background-size: 0% 1.5px, 100% 1px;
   background-position: right 0 bottom 0, left 0 bottom 0;
   transition:
     background-size var(--transition-base),
@@ -250,7 +250,7 @@ a:hover {
 .prose a:focus-visible,
 .row:hover .link-underline,
 .row:focus-visible .link-underline {
-  background-size: 100% 2px, 100% 1px;
+  background-size: 100% 1.5px, 100% 1px;
   background-position: left 0 bottom 0, left 0 bottom 0;
 }
 
