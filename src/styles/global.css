@@ -88,6 +88,10 @@
   --glass-lip: rgb(255 255 255 / 0.95);
   --glass-shade: rgb(0 0 0 / 0.14);
 
+  /* Grain - sparse specks behind the page, mostly transparent so the page
+     colour itself does not shift: dark flecks on light, light flecks on dark. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.05 0 0 0 -0.68'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
   /* Transitions */
   --transition-fast: 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   --transition-base: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -115,6 +119,8 @@
     --glass-edge: rgb(255 255 255 / 0.1);
     --glass-lip: rgb(255 255 255 / 0.14);
     --glass-shade: rgb(0 0 0 / 0.55);
+
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 1.1 0 0 0 -0.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
 
@@ -135,6 +141,9 @@ body {
   line-height: 1.6;
   color: var(--color-text);
   background-color: var(--color-bg);
+  background-image: var(--grain);
+  background-size: 220px 220px;
+  background-attachment: fixed;
   min-height: 100vh;
   font-weight: 400;
   overflow-x: hidden;
