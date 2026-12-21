@@ -138,34 +138,6 @@ body {
   min-height: 100vh;
   font-weight: 300;
   overflow-x: hidden;
-  /* Keeps the line field below above the page colour and under the content. */
-  position: relative;
-  isolation: isolate;
-}
-
-/* The page's backdrop: a field of slow, flowing lines in the ink colour. It
-   scrolls with the page, runs fuller in the margins and thins out behind the
-   reading column, and gives the glass surfaces something to blur. */
-body::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: var(--color-text);
-  opacity: 0.09;
-  -webkit-mask-image:
-    url("/backgrounds/flow.svg"),
-    linear-gradient(90deg, #000 0%, rgb(0 0 0 / 0.35) 32%, rgb(0 0 0 / 0.35) 68%, #000 100%);
-  -webkit-mask-size: 960px 960px, 100% 100%;
-  -webkit-mask-repeat: repeat, no-repeat;
-  -webkit-mask-composite: source-in;
-  mask-image:
-    url("/backgrounds/flow.svg"),
-    linear-gradient(90deg, #000 0%, rgb(0 0 0 / 0.35) 32%, rgb(0 0 0 / 0.35) 68%, #000 100%);
-  mask-size: 960px 960px, 100% 100%;
-  mask-repeat: repeat, no-repeat;
-  mask-composite: intersect;
 }
 
 /* ===============================
