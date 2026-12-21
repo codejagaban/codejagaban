@@ -34,6 +34,8 @@
 
   --color-border: #f0f0f0;
   --color-border-hover: #e0e0e0;
+  /* The resting line under a link in running text */
+  --color-underline: #e0e0e0;
 
   /* Very subtle accent - almost gray with a tint of purple */
   --color-accent: #111111;
@@ -111,6 +113,7 @@
 
     --color-border: #1a1a1a;
     --color-border-hover: #2a2a2a;
+    --color-underline: #707070;
 
     --color-accent: #f0f0f0;
     --color-accent-hover: #cccccc;
@@ -468,7 +471,7 @@ a:hover {
    paragraph; the wipe draws the full-strength line over it on hover. */
 .prose a {
   color: var(--color-text);
-  --underline-rest: var(--color-border-hover);
+  --underline-rest: var(--color-underline);
 }
 
 @media (max-width: 540px) {
