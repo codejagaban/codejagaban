@@ -47,11 +47,10 @@ import HeaderLink from "./HeaderLink.astro";
     border-bottom: 1px solid transparent;
   }
 
-  /* Once the page moves under it, the bar turns to glass. */
+  /* Once the page moves under it, the bar turns solid. It carries the page's
+     own fixed grain, so it reads as the same surface and not a flat strip. */
   header.scrolled {
-    background: var(--glass-fill);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
+    background: var(--color-bg) var(--grain) 0 0 / 220px 220px fixed;
     border-bottom-color: var(--glass-edge);
   }
 
