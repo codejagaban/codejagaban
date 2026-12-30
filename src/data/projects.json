@@ -50,6 +50,14 @@
         ]
       },
       {
+        "name": "Invoicer",
+        "summary": "A free invoice generator with no signup needed.",
+        "description": "A free invoice generator: write and send a professional invoice in minutes, with PDF export, email delivery, 170+ currencies, and invoice tracking",
+        "link": "https://invoicer.cv/",
+        "logo": "/project-logos/invoicer.svg",
+        "technologies": ["TypeScript", "Next.js", "React", "Tailwind CSS", "Postgres", "Resend"]
+      },
+      {
         "name": "dev-tutorial-skill",
         "description": "A Claude Skill for writing and editing developer tutorials, how-to guides, and technical blog posts in a consistent, friendly voice",
         "link": "https://github.com/codejagaban/dev-tutorial-skill",
