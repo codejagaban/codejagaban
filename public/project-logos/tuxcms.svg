@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <style>path{fill:#0a0a0a}@media (prefers-color-scheme:dark){path{fill:#fafafa}}</style>
-  <path d="M3 4h26v7h-9.5v18h-7V11H3z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 10 236 236"><style>path{fill:#0a0a0a}@media (prefers-color-scheme:dark){path{fill:#f0f0f0}}</style><path d="M32 32H224V94H32ZM96 120 160 184V224H96Z"/></svg>
