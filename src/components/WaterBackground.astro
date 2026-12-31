@@ -1,0 +1,167 @@
+---
+// A still sheet of water behind the page. Moving the pointer leaves a wake and
+// a click or tap drops a ripple. It draws nothing while the surface is calm.
+---
+
+<canvas id="water" aria-hidden="true"></canvas>
+
+<script>
+  const CELL = 4; // CSS pixels per simulated cell
+  const DAMPING = 0.986;
+  const CALM = 0.02;
+
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+
+  let canvas: HTMLCanvasElement | null = null;
+  let ctx: CanvasRenderingContext2D | null = null;
+  let cols = 0;
+  let rows = 0;
+  let cur = new Float32Array(0);
+  let prev = new Float32Array(0);
+  let image: ImageData | null = null;
+  let running = false;
+  let last: { x: number; y: number } | null = null;
+
+  function mount() {
+    canvas = document.getElementById("water") as HTMLCanvasElement | null;
+    if (!canvas) return;
+    ctx = canvas.getContext("2d");
+    resize();
+  }
+
+  function resize() {
+    if (!canvas || !ctx) return;
+    cols = Math.ceil(window.innerWidth / CELL) + 2;
+    rows = Math.ceil(window.innerHeight / CELL) + 2;
+    canvas.width = cols;
+    canvas.height = rows;
+    cur = new Float32Array(cols * rows);
+    prev = new Float32Array(cols * rows);
+    image = ctx.createImageData(cols, rows);
+  }
+
+  // Push the surface down in a soft round dent.
+  function disturb(px: number, py: number, radius: number, strength: number) {
+    const cx = px / CELL + 1;
+    const cy = py / CELL + 1;
+    const r = Math.ceil(radius);
+    for (let y = -r; y <= r; y++) {
+      const gy = Math.round(cy + y);
+      if (gy < 1 || gy >= rows - 1) continue;
+      for (let x = -r; x <= r; x++) {
+        const gx = Math.round(cx + x);
+        if (gx < 1 || gx >= cols - 1) continue;
+        const d = Math.sqrt(x * x + y * y) / radius;
+        if (d >= 1) continue;
+        cur[gy * cols + gx] -= strength * (0.5 + 0.5 * Math.cos(Math.PI * d));
+      }
+    }
+    start();
+  }
+
+  function step() {
+    let energy = 0;
+    for (let y = 1; y < rows - 1; y++) {
+      let i = y * cols + 1;
+      for (let x = 1; x < cols - 1; x++, i++) {
+        const v =
+          ((cur[i - 1] + cur[i + 1] + cur[i - cols] + cur[i + cols]) * 0.5 -
+            prev[i]) *
+          DAMPING;
+        prev[i] = v;
+        const a = v < 0 ? -v : v;
+        if (a > energy) energy = a;
+      }
+    }
+    const swap = cur;
+    cur = prev;
+    prev = swap;
+    return energy;
+  }
+
+  function draw() {
+    if (!ctx || !image) return;
+    const data = image.data;
+    const dark = darkQuery.matches;
+    // Light comes from the top left. On a dark page the lit slopes show; on a
+    // light page the shaded slopes do.
+    const tone = dark ? 255 : 0;
+    const gain = dark ? 9 : 7;
+    const cap = dark ? 46 : 30;
+    for (let y = 1; y < rows - 1; y++) {
+      let i = y * cols + 1;
+      for (let x = 1; x < cols - 1; x++, i++) {
+        const slope = cur[i - 1] - cur[i + 1] + (cur[i - cols] - cur[i + cols]);
+        let a = (dark ? slope : -slope) * gain;
+        if (a < 0) a = -a * 0.35;
+        const o = i * 4;
+        data[o] = tone;
+        data[o + 1] = tone;
+        data[o + 2] = tone;
+        data[o + 3] = a > cap ? cap : a;
+      }
+    }
+    ctx.putImageData(image, 0, 0);
+  }
+
+  function frame() {
+    const energy = step();
+    draw();
+    if (energy > CALM) {
+      requestAnimationFrame(frame);
+    } else {
+      running = false;
+      cur.fill(0);
+      prev.fill(0);
+      ctx?.clearRect(0, 0, cols, rows);
+    }
+  }
+
+  function start() {
+    if (running || !ctx) return;
+    running = true;
+    requestAnimationFrame(frame);
+  }
+
+  function onMove(e: PointerEvent) {
+    if (reduced.matches || e.pointerType === "touch") return;
+    const p = { x: e.clientX, y: e.clientY };
+    if (last) {
+      const dx = p.x - last.x;
+      const dy = p.y - last.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist > 0.5) {
+        const steps = Math.min(12, Math.ceil(dist / (CELL * 2)));
+        const strength = Math.min(1.6, 0.25 + dist * 0.03);
+        for (let s = 1; s <= steps; s++) {
+          disturb(last.x + (dx * s) / steps, last.y + (dy * s) / steps, 3, strength);
+        }
+      }
+    }
+    last = p;
+  }
+
+  function onDown(e: PointerEvent) {
+    if (reduced.matches) return;
+    disturb(e.clientX, e.clientY, 7, 9);
+  }
+
+  document.addEventListener("pointermove", onMove, { passive: true });
+  document.addEventListener("pointerdown", onDown, { passive: true });
+  document.addEventListener("pointerleave", () => (last = null));
+  window.addEventListener("resize", resize);
+  document.addEventListener("astro:page-load", mount);
+  mount();
+</script>
+
+<style>
+  #water {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+  }
+</style>
