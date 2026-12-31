@@ -5,7 +5,13 @@ import HeaderLink from "./HeaderLink.astro";
 <header id="site-header">
   <div class="header-container">
     <nav class="nav">
-      <a href="/" class="brand link-underline">jamin</a>
+      <a href="/" class="brand" aria-label="Jamin, home">
+        <svg viewBox="11 47 689 151" aria-hidden="true" focusable="false">
+          <path d="M95 47H117V145A53 53 0 0 1 11 145H33A31 31 0 0 0 95 145Z" />
+          <path d="M138.03 198L202.75 47H217.25L281.97 198H258.03L210 85.93L161.97 198ZM320 198V47H336.5L400 131.67L463.5 47H480V198H458V91L400 168.33L342 91V198ZM516 47H538V198H516ZM574 198V47H596L678 160.5V47H700V198H678L596 84.5V198Z" />
+          <circle cx="210" cy="172" r="14" />
+        </svg>
+      </a>
       <div class="nav-links">
         <HeaderLink href="/about/">about</HeaderLink>
         <HeaderLink href="/blog/">blog</HeaderLink>
@@ -69,16 +75,21 @@ import HeaderLink from "./HeaderLink.astro";
   }
 
   .brand {
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
+    display: inline-flex;
+    align-items: center;
     color: var(--color-text);
-    text-decoration: none;
-    letter-spacing: -0.02em;
+    transition: opacity var(--transition-base);
   }
 
-  .brand::before {
-    content: "~/";
-    color: var(--color-text-subtle);
+  .brand:hover {
+    opacity: 0.7;
+  }
+
+  .brand svg {
+    display: block;
+    height: 0.95rem;
+    width: auto;
+    fill: currentColor;
   }
 
   .nav-links {
